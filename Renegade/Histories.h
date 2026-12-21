@@ -8,6 +8,8 @@
 constexpr bool Bonus = true;
 constexpr bool Penalty = false;
 
+constexpr int correctionResolution = 256;
+
 class Histories
 {
 public:

@@ -128,9 +128,10 @@ int Histories::GetCaptureHistoryScore(const Position& position, const Move& m) c
 // Static evaluation correction history -----------------------------------------------------------
 
 void Histories::UpdateCorrection(const Position& position, const int16_t refEval, const int16_t score, const int depth) {
-	const int inertia = 151;
-	const int cap = 12000;
-	const int diff = (score - refEval) * 256;
+	constexpr int inertia = 151;
+	constexpr int cap = 46.875f * correctionResolution;
+	constexpr int residualCap = 512;
+	const int diff = std::clamp(score - refEval, -residualCap, residualCap) * correctionResolution;
 	const int weight = std::min(16, depth + 1);
 
 	const uint64_t pawnKey = position.GetPawnHash() % 16384;
@@ -174,6 +175,6 @@ int16_t Histories::ApplyCorrection(const Position& position, const int16_t rawEv
 		return FollowUpCorrectionHistory[prev2.piece][prev2.move.to][prev1.piece][prev1.move.to];
 	}();
 
-	const int correctedEval = rawEval + (pawnCorrection * 231 + lastMoveCorrection * 243 + nonPawnCorrection * 256) / 256 / 256;
+	const int correctedEval = rawEval + (pawnCorrection * 231 + lastMoveCorrection * 243 + nonPawnCorrection * 256) / 256 / correctionResolution;
 	return std::clamp(correctedEval, -MateThreshold + 1, MateThreshold - 1);
 }
