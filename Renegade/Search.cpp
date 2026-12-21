@@ -500,8 +500,10 @@ int Search::SearchRecursive(ThreadData& t, int depth, const int level, int alpha
 	int bestScore = NegativeInfinity;
 	Move bestMove = NullMove;
 
-	StaticVector<Move, MaxMoveCount> quietsTried;
-	StaticVector<Move, MaxMoveCount> capturesTried;
+	auto& quietsTried = t.quietsTried[level][singularSearch];
+	auto& capturesTried = t.capturesTried[level][singularSearch];
+	quietsTried.clear();
+	capturesTried.clear();
 
 	while (true) {
 		const auto& [m, order] = movePicker.next(position, t.History);

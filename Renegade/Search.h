@@ -43,6 +43,8 @@ public:
 	std::array<int, MaxDepth> CutoffCount;
 	std::array<Move, MaxDepth> ExcludedMoves;
 	MultiArray<MovePicker, MaxDepth, 2> MovePickerStack{};
+	MultiArray<StaticVector<Move, MaxMoveCount>, MaxDepth, 2> quietsTried{};
+	MultiArray<StaticVector<Move, MaxMoveCount>, MaxDepth, 2> capturesTried{};
 
 	Position CurrentPosition;
 

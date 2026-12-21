@@ -20,7 +20,7 @@ using std::cout;
 using std::endl;
 using Clock = std::chrono::high_resolution_clock;
 
-constexpr std::string_view Version = "dev 1.3.5";
+constexpr std::string_view Version = "dev 1.3.6";
 
 // Evaluation helpers -----------------------------------------------------------------------------
 
