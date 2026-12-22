@@ -102,7 +102,6 @@ private:
 	int16_t Evaluate(ThreadData& t, const Position& position);
 	SearchConstraints CalculateConstraints(const SearchParams params, const bool turn) const;
 	bool ShouldAbort(const ThreadData& t);
-	int DrawEvaluation(const ThreadData& t) const;
 
 	
 	SearchConstraints Constraints;

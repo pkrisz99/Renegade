@@ -389,7 +389,7 @@ int Search::SearchRecursive(ThreadData& t, int depth, const int level, int alpha
 	}
 
 	// Check for draws
-	if (!rootNode && position.IsDrawn(level)) return DrawEvaluation(t);
+	if (!rootNode && position.IsDrawn(level)) return 0;
 
 	// Drop into quiescence search at depth 0
 	if (depth <= 0) {
@@ -769,8 +769,8 @@ int Search::SearchQuiescence(ThreadData& t, const int level, int alpha, int beta
 	if (eval >= beta) return eval;
 	if (eval > alpha) alpha = eval;
 
-	if (level >= MaxDepth) return inCheck ? DrawEvaluation(t) : eval;
-	if (position.IsDrawn(level)) return DrawEvaluation(t);
+	if (level >= MaxDepth) return inCheck ? 0 : eval;
+	if (position.IsDrawn(level)) return 0;
 
 	// Generate noisy moves and order them (in check we generate quiets as well)
 	MovePicker& movePicker = t.MovePickerStack[level][false];
@@ -835,11 +835,6 @@ int Search::SearchQuiescence(ThreadData& t, const int level, int alpha, int beta
 
 int16_t Search::Evaluate(ThreadData& t, const Position& position) {
 	return t.EvalState.Evaluate(position);
-}
-
-// Returns a small randomized score to avoid search getting stuck in threefold lines
-int Search::DrawEvaluation(const ThreadData& t) const {
-	return t.Nodes % 4 - 2;
 }
 
 // PV table ---------------------------------------------------------------------------------------
